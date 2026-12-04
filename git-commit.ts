@@ -934,7 +934,10 @@ e8.defineCommand({
   name: "git-commit-auto-fill-except-summary",
   doc: "Fill as do-auto-fill does, except on the first line, the summary.",
   run: () => {
-    if (e8.lineBeginningPosition() !== e8.pointMin()) e8.call("do-auto-fill" as e8.CommandName);
+    // Called as a function, which works whether do-auto-fill is a command,
+    // as in E8 until it returned whether it worked, or a function, as in
+    // Emacs and E8 since.
+    if (e8.lineBeginningPosition() !== e8.pointMin()) e8.funcall("do-auto-fill");
   },
 });
 

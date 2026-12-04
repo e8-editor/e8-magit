@@ -99,6 +99,22 @@ ertDeftest("git-commit-trailers-go-before-the-comments-of-an-empty-message", () 
   });
 });
 
+ertDeftest("git-commit-fills-the-body-but-not-the-summary", () => {
+  const dir = repo();
+  withRepos([dir], () => {
+    visitMessage(dir, TEMPLATE);
+    shouldEqual(e8.variable("auto-fill-function"), "git-commit-auto-fill-except-summary");
+    e8.setVariable("fill-column", 12);
+    // The summary line runs on past fill-column, as git-commit-auto-fill-except-summary leaves it.
+    e8.gotoChar(0);
+    e8.executeKbdMacro(`C-e ${typed(" of the change ")}`);
+    shouldEqual(e8.bufferText().split("\n")[0], "Summary of the change ");
+    // The body is filled, as do-auto-fill fills it.
+    e8.executeKbdMacro(`C-n ${typed("one two three four ")}`);
+    shouldEqual(e8.bufferText().split("\n").slice(1, 3), ["one two", "three four "]);
+  });
+});
+
 ertDeftest("git-commit-messages-come-back-with-m-p-and-m-n", () => {
   const dir = repo();
   const old = e8.defaultValue("git-commit-use-local-message-ring");
