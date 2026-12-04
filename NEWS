@@ -4,6 +4,19 @@ This is the news of e8-magit, the E8 port of magit.  'C-h P' shows it
 under the package's description.
 
 
+* Changes in magit 1.0.3
+
+This release fixes two bugs.  It needs E8 0.5.0 or newer, and installs
+e8-magit-section 0.2.0 and e8-with-editor 0.2.0.
+
+** Auto Fill in a commit message works when 'do-auto-fill' is a function.
+E8 is making it one, as it is in Emacs, and the commit message called it
+as a command, which would fail at every space typed.
+
+** 'magit-info' opens the manual with 'browse-url' on E8 0.5.21 and newer.
+In batch it only says where the manual is, without trying to open it.
+
+
 * Changes in magit 1.0.2
 
 This release fixes two bugs.  It needs E8 0.5.0 or newer, and installs
